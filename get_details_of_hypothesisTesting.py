@@ -6,11 +6,35 @@ from mpire import WorkerPool
 def get_ci_details(tuple_of_data, cl):
     ci = StatMe.get_ci(tuple_of_data,cl = cl)
     moe = StatMe.get_moe(tuple_of_data)
-    return {"confidence_interval": ci, "list_of_data": list(tuple_of_data), "confidence_level": cl, "margin_of_error": moe}
+    n = StatMe.get_n(tuple_of_data)
+    max_value = StatMe.get_max(tuple_of_data)
+    min_value = StatMe.get_min(tuple_of_data)
+    mean = StatMe.get_mean(tuple_of_data)
+    mode = StatMe.get_mode(tuple_of_data)
+    median = StatMe.get_median(tuple_of_data)
+    Range = StatMe.get_range(tuple_of_data)
+    skewness = StatMe.get_skew(tuple_of_data)
+    variance = StatMe.get_var(tuple_of_data)
+    sterr = StatMe.get_sterr(tuple_of_data)
+    return {
+        "confidence_interval": ci, 
+        "list_of_data": list(tuple_of_data), 
+        "confidence_level": cl, 
+        "margin_of_error": moe,
+        "sample_size": n,
+        "maximum_value": max_value,
+        "minimum_value": min_value,
+        "mean": mean,
+        "mode": mode,
+        "median": median,
+        "range": Range,
+        "skewness": skewness,
+        "variance": variance,
+        "standard_error": sterr,
+    }
 
 def get_details(tuple_of_data, cl_list, progress_bar):
     basket = StatBasket(tuple_of_data)
-    rv = basket.describe()
     results = []
     for cl in cl_list:
         my_dict = {
@@ -21,7 +45,7 @@ def get_details(tuple_of_data, cl_list, progress_bar):
     num_cores = max(multiprocessing.cpu_count()//2,1)
     with WorkerPool(n_jobs=num_cores,daemon=False) as pool:
         results = pool.map(get_ci_details, results, progress_bar = progress_bar)
-    return {"description_details":rv, "results":results}
+    return {tuple_of_data: results}
 
 def get_all_details(list_of_tuples, cl_list, progress_bar):
     cl_list = sorted(cl_list, reverse=True)
