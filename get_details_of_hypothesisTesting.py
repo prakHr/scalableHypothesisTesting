@@ -40,7 +40,7 @@ def get_all_details(list_of_tuples, cl_list, progress_bar):
 
 if __name__ == "__main__":
     list_of_data = [
-        (1, 2, 3), 
+        (1.1, 2, 3), 
         (4, 5, 6), 
         (7, 8, 99)
     ]
