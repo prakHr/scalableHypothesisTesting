@@ -5,7 +5,7 @@ from mpire import WorkerPool
 
 def get_ci_details(tuple_of_data, cl):
     ci = StatMe.get_ci(tuple_of_data,cl = cl)
-    moe = StatMe.get_moe(tuple_of_data)
+    moe = StatMe.get_moe(tuple_of_data,cl = cl)
     n = StatMe.get_n(tuple_of_data)
     max_value = StatMe.get_max(tuple_of_data)
     min_value = StatMe.get_min(tuple_of_data)
