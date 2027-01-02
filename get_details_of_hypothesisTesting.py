@@ -48,6 +48,7 @@ def get_details(tuple_of_data, cl_list, progress_bar):
     return {tuple_of_data: results}
 
 def get_all_details(list_of_tuples, cl_list, progress_bar):
+    cl_list = list(set(cl_list))
     cl_list = sorted(cl_list, reverse=True)
     results = []
     for my_tuple in list_of_tuples:
